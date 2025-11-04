@@ -1,0 +1,71 @@
+mport java.util.Scanner;
+
+public class SistemaEscolar {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        double[] notas = new double[8];
+        double[] mediasBimestrais = new double[4];
+        double[] mediasSemestrais = new double[2];
+        double mediaFinal;
+
+        System.out.println("=== SISTEMA ESCOLAR ===");
+        System.out.println("Informe as 8 notas anuais (duas por bimestre):");
+
+        // Entrada das notas
+        for (int i = 0; i < notas.length; i++) {
+            System.out.print("Digite a nota " + (i + 1) + ": ");
+            notas[i] = input.nextDouble();
+        }
+
+        // Cálculo das médias bimestrais
+        int indiceNota = 0;
+        for (int bimestre = 0; bimestre < 4; bimestre++) {
+            mediasBimestrais[bimestre] = (notas[indiceNota] + notas[indiceNota + 1]) / 2;
+            indiceNota += 2;
+        }
+
+        // Cálculo das médias semestrais
+        mediasSemestrais[0] = (mediasBimestrais[0] + mediasBimestrais[1]) / 2;
+        mediasSemestrais[1] = (mediasBimestrais[2] + mediasBimestrais[3]) / 2;
+
+        // Cálculo da média final
+        mediaFinal = (mediasSemestrais[0] + mediasSemestrais[1]) / 2;
+
+        // Exibição dos resultados
+        System.out.println("\n=== RESULTADOS ===");
+        for (int b = 0; b < 4; b++) {
+            System.out.printf("Média do %dº bimestre: %.2f%n", b + 1, mediasBimestrais[b]);
+        }
+
+        System.out.printf("%nMédia do 1º semestre: %.2f%n", mediasSemestrais[0]);
+        System.out.printf("Média do 2º semestre: %.2f%n", mediasSemestrais[1]);
+        System.out.printf("%nMÉDIA FINAL: %.2f%n", mediaFinal);
+
+        input.close();
+    }
+}
+import java.util.Scanner;
+
+public class ConversaoTemperatura {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Entrada de dados
+        System.out.println("=== CONVERSOR DE TEMPERATURA ===");
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+        double celsius = input.nextDouble();
+
+        // Cálculos das conversões
+        double fahrenheit = (celsius * 9 / 5) + 32;
+        double kelvin = celsius + 273.15;
+
+        // Saída de resultados
+        System.out.println("\n=== RESULTADOS ===");
+        System.out.printf("Temperatura em Celsius: %.2f °C%n", celsius);
+        System.out.printf("Temperatura em Fahrenheit: %.2f °F%n", fahrenheit);
+        System.out.printf("Temperatura em Kelvin: %.2f K%n", kelvin);
+
+        input.close();
+    }
+}
